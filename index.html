@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ShopSphere - Global Shopping Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* GLOBAL */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(135deg,#f5f7ff,#eaf1ff,#ffffff);
+    color:#111827;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 70px;
+    position:sticky;
+    top:0;
+    background:rgba(255,255,255,0.8);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid rgba(0,0,0,0.05);
+    z-index:1000;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:700;
+    color:#2563eb;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#374151;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#2563eb;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:40px;
+    position:relative;
+}
+
+.hero h1{
+    font-size:75px;
+    line-height:1.1;
+    margin-bottom:20px;
+    color:#111827;
+}
+
+.hero span{
+    color:#2563eb;
+}
+
+.hero p{
+    max-width:700px;
+    color:#6b7280;
+    font-size:18px;
+    margin-bottom:40px;
+}
+
+/* SEARCH */
+
+.search-box{
+    display:flex;
+    width:650px;
+    max-width:90%;
+    background:white;
+    border-radius:60px;
+    overflow:hidden;
+    box-shadow:0 10px 40px rgba(0,0,0,0.08);
+}
+
+.search-box input{
+    flex:1;
+    padding:20px;
+    border:none;
+    outline:none;
+    font-size:16px;
+}
+
+.search-box button{
+    padding:20px 35px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.search-box button:hover{
+    background:#1d4ed8;
+}
+
+/* FLOATING CIRCLES */
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    opacity:0.1;
+    z-index:-1;
+}
+
+.circle1{
+    width:250px;
+    height:250px;
+    background:#2563eb;
+    top:10%;
+    left:5%;
+}
+
+.circle2{
+    width:180px;
+    height:180px;
+    background:#60a5fa;
+    bottom:10%;
+    right:10%;
+}
+
+/* SECTION */
+
+.section-title{
+    text-align:center;
+    font-size:50px;
+    margin:70px 0 40px;
+    color:#111827;
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+    padding:40px 80px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.06);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 40px rgba(37,99,235,0.15);
+}
+
+.app-img{
+    width:100%;
+    height:120px;
+    object-fit:contain;
+    margin-bottom:20px;
+}
+
+.card h2{
+    margin-bottom:15px;
+    color:#111827;
+}
+
+.card p{
+    color:#6b7280;
+    margin-bottom:15px;
+}
+
+.rating{
+    margin-bottom:20px;
+    color:#f59e0b;
+    font-weight:600;
+}
+
+.card a{
+    text-decoration:none;
+}
+
+.card button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#2563eb;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card button:hover{
+    background:#1d4ed8;
+    transform:scale(1.05);
+}
+
+/* STATS */
+
+.stats{
+    display:flex;
+    justify-content:center;
+    gap:60px;
+    flex-wrap:wrap;
+    padding:60px;
+}
+
+.stat{
+    text-align:center;
+}
+
+.stat h1{
+    font-size:60px;
+    color:#2563eb;
+}
+
+.stat p{
+    color:#6b7280;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:50px;
+    background:white;
+    margin-top:50px;
+    border-top:1px solid rgba(0,0,0,0.05);
+}
+
+footer h2{
+    color:#111827;
+    margin-bottom:10px;
+}
+
+footer p{
+    color:#6b7280;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+nav{
+    padding:20px;
+}
+
+nav ul{
+    display:none;
+}
+
+.hero h1{
+    font-size:45px;
+}
+
+.cards{
+    padding:20px;
+}
+
+.search-box{
+    flex-direction:column;
+    border-radius:20px;
+}
+
+.search-box button{
+    width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">ShopSphere</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#apps">Apps</a></li>
+<li><a href="#stats">Statistics</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+
+<h1>
+Explore <span>World Shopping</span> Apps
+</h1>
+
+<p>
+Discover global eCommerce platforms with modern UI, trending marketplaces, and premium shopping experiences.
+</p>
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Search shopping app...">
+<button onclick="searchApp()">Search</button>
+</div>
+
+</section>
+
+<!-- APPS -->
+
+<h1 class="section-title">Top Global Shopping Apps</h1>
+
+<section class="cards" id="apps">
+
+<!-- AMAZON -->
+
+<div class="card">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" class="app-img">
+
+<h2>Amazon</h2>
+
+<p>
+World's biggest online shopping platform with millions of products worldwide.
+</p>
+
+<div class="rating">
+⭐⭐⭐⭐⭐ 4.9 Rating
+</div>
+
+<a href="https://www.amazon.com" target="_blank">
+<button>Visit Website</button>
+</a>
+
+</div>
+
+<!-- ALIBABA -->
+
+<div class="card">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/9/96/Alibaba_Group_logo.svg" class="app-img">
+
+<h2>Alibaba</h2>
+
+<p>
+Leading Asian marketplace with powerful global wholesale systems.
+</p>
+
+<div class="rating">
+⭐⭐⭐⭐⭐ 4.8 Rating
+</div>
+
+<a href="https://www.alibaba.com" target="_blank">
+<button>Visit Website</button>
+</a>
+
+</div>
+
+<!-- FLIPKART -->
+
+<div class="card">
+
+<img src="https://logos-world.net/wp-content/uploads/2020/11/Flipkart-Logo.png" class="app-img">
+
+<h2>Flipkart</h2>
+
+<p>
+India’s most popular eCommerce platform with huge daily traffic.
+</p>
+
+<div class="rating">
+⭐⭐⭐⭐⭐ 4.7 Rating
+</div>
+
+<a href="https://www.flipkart.com" target="_blank">
+<button>Visit Website</button>
+</a>
+
+</div>
+
+<!-- DARAZ -->
+
+<div class="card">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Daraz_Logo.png" class="app-img">
+
+<h2>Daraz</h2>
+
+<p>
+South Asian online marketplace popular in Nepal and Pakistan.
+</p>
+
+<div class="rating">
+⭐⭐⭐⭐⭐ 4.6 Rating
+</div>
+
+<a href="https://www.daraz.com.np" target="_blank">
+<button>Visit Website</button>
+</a>
+
+</div>
+
+<!-- EBAY -->
+
+<div class="card">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/EBay_logo.svg" class="app-img">
+
+<h2>eBay</h2>
+
+<p>
+Global online marketplace for auctions and direct shopping.
+</p>
+
+<div class="rating">
+⭐⭐⭐⭐⭐ 4.7 Rating
+</div>
+
+<a href="https://www.ebay.com" target="_blank">
+<button>Visit Website</button>
+</a>
+
+</div>
+
+<!-- RAKUTEN -->
+
+<div class="card">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/75/Rakuten_Global_Brand_Logo.svg" class="app-img">
+
+<h2>Rakuten</h2>
+
+<p>
+Japan’s advanced cashback and online shopping platform.
+</p>
+
+<div class="rating">
+⭐⭐⭐⭐⭐ 4.8 Rating
+</div>
+
+<a href="https://global.rakuten.com" target="_blank">
+<button>Visit Website</button>
+</a>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<h1 class="section-title">Live Statistics</h1>
+
+<section class="stats" id="stats">
+
+<div class="stat">
+<h1 id="users">0</h1>
+<p>Visitors</p>
+</div>
+
+<div class="stat">
+<h1 id="countries">0</h1>
+<p>Countries</p>
+</div>
+
+<div class="stat">
+<h1 id="appsCount">0</h1>
+<p>Shopping Apps</p>
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+<h2>ShopSphere © 2026</h2>
+
+<p>
+Designed with modern creativity and premium UI experience.
+</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* SEARCH SYSTEM */
+
+function searchApp(){
+
+let input=document
+.getElementById("searchInput")
+.value
+.toLowerCase();
+
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+let text=card.innerText.toLowerCase();
+
+if(text.includes(input)){
+    card.style.display="block";
+}
+else{
+    card.style.display="none";
+}
+
+});
+
+}
+
+/* COUNTER */
+
+function counter(id,start,end,speed){
+
+let obj=document.getElementById(id);
+
+let current=start;
+
+let timer=setInterval(function(){
+
+current++;
+
+obj.textContent=current;
+
+if(current>=end){
+clearInterval(timer);
+}
+
+},speed);
+
+}
+
+counter("users",0,5000,1);
+counter("countries",0,195,15);
+counter("appsCount",0,1200,2);
+
+/* CARD HOVER EFFECT */
+
+const cards=document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+card.addEventListener("mousemove",(e)=>{
+
+let x=e.offsetX;
+let y=e.offsetY;
+
+card.style.background=
+`radial-gradient(circle at ${x}px ${y}px,
+rgba(37,99,235,0.08),
+white)`;
+
+});
+
+card.addEventListener("mouseleave",()=>{
+
+card.style.background="white";
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
